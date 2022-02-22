@@ -6,35 +6,58 @@ from math import*
 av = sys.argv
 ac = len(av)
 
-if (ac == 4):
-	def bombyx(n, i0, i1):
-		n = float(sys.argv[1])
-		i0 = float(sys.argv[2])
-		i1 = float(sys.argv[3])
-		i = 1
-		x = n
+
+
+def bombyx4(n, i0, i1):
+	n = float(sys.argv[1])
+	i0 = float(sys.argv[2])
+	i1 = float(sys.argv[3])
+	i = 1
+	x = n
+	print("{pi:.0f} {px:.2f}".format(pi = i, px = x))
+	i = i + 1
+	while(i < 101):
+		x = i0 * x * (1000 - x)/1000
 		print("{pi:.0f} {px:.2f}".format(pi = i, px = x))
 		i = i + 1
-		while(i < 101):
-			x = i0 * x * (1000 - x)/1000
-			print("{pi:.0f} {px:.2f}".format(pi = i, px = x))
-			i = i + 1
-
-if (ac == 3):
-	def bombyx(n, k):
-		n = float(sys.argv[1])
-		k = float(sys.argv[2])
-		i = 1
-		x = n
+	
+def bombyx3(n, k):
+	n = float(sys.argv[1])
+	k = float(sys.argv[2])
+	i = 1
+	x = n
+	print("{pi:.0f} {px:.2f}".format(pi = i, px = x))
+	i = i + 1
+	while(i < 101):
+		x = k * x * (1000 - x)/1000
 		print("{pi:.0f} {px:.2f}".format(pi = i, px = x))
 		i = i + 1
-		while(i < 101):
-			x = k * x * (1000 - x)/1000
-			print("{pi:.0f} {px:.2f}".format(pi = i, px = x))
-			i = i + 1
+	
+if (ac == 3 or ac == 4):
+	for i in range (ac):
+		if (i != 0):
+			try:
+				float(av[i])
+			except ValueError as e:
+				sys.exit(84)
+	if (ac == 4):
+		bombyx4(sys.argv[1], sys.argv[2], sys.argv[3])
 
-if (ac == 4):
-	bombyx(sys.argv[1], sys.argv[2], sys.argv[3])
+	if (ac == 3):
+		if (float(sys.argv[2]) < 1):
+			sys.exit(84)
+		if (float(sys.argv[2]) > 4):
+			sys.exit(84)
+		bombyx3(sys.argv[1], sys.argv[2])
 
-if (ac == 3):
-	bombyx(sys.argv[1], sys.argv[2])
+if (ac == 2):
+	if av[1] == "-h":
+			print("USAGE\n\t./106bombyx n [k | i0 i1]\n\nDESCRIPTION\n\tn\tnumber of first generation individuals\n\tk\tgrowth rate from 1 to 4\n\ti0\tinitial generation (included)\n\ti1\tfinal generation (included)")
+			sys.exit(0)
+	sys.exit(84)
+
+if (ac > 4):
+	sys.exit(84)
+
+if (ac < 2):
+	sys.exit(84)
